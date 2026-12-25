@@ -49,7 +49,8 @@ export const input = {
       this.padConnected = false; this.padVec = { x: 0, y: 0 }; this.padHeld.clear();
       if (this.device === 'gamepad') this.onPadLost?.();
     });
-    this.isTouch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(any-pointer: fine)').matches;
+    // Windows is a computer, whatever its browser says about touch; a real touch still turns this on (setDevice)
+    this.isTouch = !/Windows NT/.test(navigator.userAgent) && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(any-pointer: fine)').matches);
     addEventListener('touchstart', () => this.setDevice('touch'), { passive: true, capture: true });
   },
 

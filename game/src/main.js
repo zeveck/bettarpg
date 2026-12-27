@@ -4,7 +4,7 @@ import { ROOMS, areaOf, maxLevel, NGPLUS, CATCH_UP, PLAYER, ITEMS, ITEM_ORDER, I
   ENEMIES, PEACE_PER_KIND, WORLD, PARTY } from './config.js';
 import { makeRng } from './battle.js';
 import * as audio from './audio.js';
-import { input, ACTIONS, label, keyCap, padCap, escapeHtml, confirmCap, backCap } from './input.js';
+import { input, activePad, padText, ACTIONS, label, keyCap, padCap, escapeHtml, confirmCap, backCap } from './input.js';
 import { loadAll, img, hasReal, assetReport } from './assets.js';
 import { betta, hatted, plain, fromCanvas, drawFish, PLAYER_COLORS, portrait, bettaSwim } from './sprites.js';
 import { MAPS, doorEntry } from './maps.js';
@@ -90,7 +90,7 @@ G.shake = (n) => { if (G.world) G.world.shake = n; };
 G.vibrate = (ms, mag = 0.5) => {
   if (!G.settings.vibration) return;
   try {
-    for (const p of navigator.getGamepads?.() || []) if (p && p.connected) p.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: mag, weakMagnitude: mag / 2 });
+    activePad()?.vibrationActuator?.playEffect?.('dual-rumble', { duration: ms, strongMagnitude: mag, weakMagnitude: mag / 2 });
   } catch {}
 };
 G.toast = (text, ms = 2200, icon) => {
@@ -994,7 +994,7 @@ function openControls() {
   };
   const note = [];
   note.push('Menus always use Enter, Space or ✕ to choose and Esc, Backspace or ○ to go back.'.replace('✕', 'A/✕').replace('○', 'B/○'));
-  if (window.gameReport?.shown()) note.push('Ctrl+Shift+F: report a bug.');
+  if (window.gameReport?.shown()) note.push(input.padConnected ? `Ctrl+Shift+F, or hold ${padText(8)}: report a bug.` : 'Ctrl+Shift+F: report a bug.');
   if (input.padConnected && !input.padStandard()) note.push('Controllers work best in Chrome or Edge.');
   if (input.isTouch) note.push('Touch controls (the stick, Talk and the on-screen buttons) stay as they are.');
   $('ctlNote').textContent = note.join(' ');

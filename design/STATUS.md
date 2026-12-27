@@ -189,3 +189,4 @@ Below the bar: Controls opened over Settings shows Settings' edges; hint under t
 - [x] Final review: 2 rounds (round 1: 2 must-fixes + 14 should; round 2: confirmed, 9 more small fixes); rice props added (~$0.45). Open: a player who skips the spillway pools can reach the deep Murk at L4
 - [x] Polish pass: 10 visible fixes + 13 small ones + lantern at Level 5; verified at all four sizes
 - [x] Wrap up: renamed to Betta RPG; social card, GitHub preview, README (making-of), Pages workflow; published 2026-11-21
+- [x] Change (2026-12-27): "Report a bug" files reports itself through the shared report server, with the screenshot, Speak and the controller in the form; gamegen's current report.js and gh-feedback 2026.12.27. The controller followed is the one in use, not the first listed. Holding Create for a second reports a bug (it has no action of its own unless a player gives it one). Checked with feedback-check.cjs and by hand with a pretend controller.

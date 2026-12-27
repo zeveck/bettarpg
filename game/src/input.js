@@ -21,6 +21,21 @@ const MENU_KEYS = {
   Enter: 'confirm', NumpadEnter: 'confirm', Space: 'confirm', Escape: 'back', Backspace: 'back',
 };
 
+// The controller in use: the last one with a button down or a stick moved, not the first listed. Some
+// computers list one controller twice, and only one of the two ever changes.
+let padIndex = null;
+const lastAxes = {};
+export function activePad() {
+  let pads = [];
+  try { pads = [...(navigator.getGamepads?.() || [])].filter((p) => p?.connected); } catch { /* not allowed here */ }
+  // A stick counts when it moves, not where it rests (one can rest off-center).
+  const used = pads.find((p) => p.buttons.some((b) => b.pressed)
+    || p.axes.some((a, i) => Math.abs(a - (lastAxes[p.index]?.[i] ?? a)) > 0.5));
+  for (const p of pads) if (!lastAxes[p.index] || p === used) lastAxes[p.index] = [...p.axes];
+  if (used) padIndex = used.index;
+  return pads.find((p) => p.index === padIndex) || pads[0] || null;
+}
+
 export const input = {
   controls: null,
   device: 'keyboard',       // keyboard | touch | gamepad
@@ -96,9 +111,7 @@ export const input = {
 
   // Called every fixed update.
   poll(now) {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    let pad = null;
-    for (const p of pads) if (p && p.connected) { pad = p; break; }
+    const pad = activePad();
     if (!pad) { this.padVec = { x: 0, y: 0 }; return; }
     this.padConnected = true;
     this.padId = pad.id;
@@ -181,9 +194,8 @@ export const input = {
     return 'xbox';
   },
   padStandard() {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    for (const p of pads) if (p && p.connected) return p.mapping === 'standard';
-    return true;
+    const pad = activePad();
+    return !pad || pad.mapping === 'standard';
   },
 };
 
@@ -206,6 +218,8 @@ const PAD_NAMES = {
   nintendo: { 0: 'B', 1: 'A', 2: 'Y', 3: 'X', 4: 'L', 5: 'R', 6: 'ZL', 7: 'ZR', 8: '−', 9: '+', 10: 'LS', 11: 'RS' },
   ps: { 4: 'L1', 5: 'R1', 6: 'L2', 7: 'R2', 8: 'Create', 9: 'Options', 10: 'L3', 11: 'R3' },
 };
+// A button's name in words, for plain text.
+export const padText = (i, type = input.padType()) => (PAD_NAMES[type] || PAD_NAMES.xbox)[i] ?? PAD_NAMES.xbox[i];
 const DPAD = { 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
 
 export function keyCap(code) {

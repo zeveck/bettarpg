@@ -47,8 +47,8 @@ install, works on desktop and on phones, with keyboard, mouse, touch or a contro
   or Edge. Xbox and Switch Pro controllers work too.
 - On a phone, hold it sideways. You can install the game from your browser's menu to play
   full screen, even offline.
-- Found a bug? Pause and pick "Report a bug", or press Ctrl+Shift+F (you'll need a GitHub
-  account).
+- Found a bug? Pause and pick "Report a bug", press Ctrl+Shift+F, or hold Create
+  on a controller for a second.
 
 Losing a battle is never the end: you wake at your last rest point (the inn you last slept
 at, or a spring) with a few Betta Bites fewer. Progress saves by itself into one of three save slots; Continue picks up the latest,
